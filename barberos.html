@@ -3,16 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Studio 98</title>
+<title>Studio 98 · Barberos</title>
 <meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<main class="wrap"><a class="back" href="index.html">← Inicio</a>
-<div class="soon"><h1 style="font-size:40px;color:var(--y)">Panel de barberos</h1><p>En construcción.</p></div></main>
+<main class="wrap">
+<a class="back" href="index.html">← Inicio</a>
+<h2 style="margin-top:12px">Panel de barberos</h2>
+
+<form id="login" class="card hide" autocomplete="on">
+<label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Entrar</button>
+<p id="lmsg" class="msg"></p>
+</form>
+
+<div id="app" class="hide">
+<div class="top"><span id="hola"></span><button id="salir" class="btn ghost" style="margin:0;padding:8px 16px">Salir</button></div>
+<div class="tabs"><button data-t="reg" class="on">Registrar</button><button data-t="his">Historial</button><button data-t="cli">Clientes</button></div>
+
+<section id="t-reg">
+<div class="stats"><div class="card"><b id="s-hoy">0</b>Cortes hoy</div><div class="card"><b id="s-caja">$0</b>Caja hoy</div><div class="card"><b id="s-cli">0</b>Clientes</div></div>
+<form id="f" class="card">
+<label for="f-nom">Cliente</label><input id="f-nom" list="dl" autocomplete="off" required><datalist id="dl"></datalist>
+<label for="f-tel">WhatsApp del cliente</label><input id="f-tel" inputmode="tel" placeholder="Ej: 3511234567">
+<label for="f-serv">Servicio</label><select id="f-serv"></select>
+<div class="row"><div><label for="f-beb">Bebida</label><select id="f-beb"></select></div><div><label for="f-cant">Cantidad</label><input id="f-cant" type="number" min="0" value="0"></div></div>
+<label for="f-total">Total ($)</label><input id="f-total" type="number" min="0" required>
+<label for="f-nota">Notas (estilo, preferencias)</label><textarea id="f-nota" rows="2"></textarea>
+<button class="btn" type="submit">Guardar registro</button>
+<p id="fmsg" class="msg"></p>
+</form>
+</section>
+
+<section id="t-his" class="hide card"><div class="scroll"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Bebida</th><th>Total</th><th>Barbero</th></tr></thead><tbody id="b-his"></tbody></table></div></section>
+<section id="t-cli" class="hide card"><div class="scroll"><table><thead><tr><th>Cliente</th><th>Visitas</th><th>Última</th><th>WhatsApp</th></tr></thead><tbody id="b-cli"></tbody></table></div></section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
-<script src="js/main.js"></script>
+<script src="js/barberos.js"></script>
 </body>
 </html>

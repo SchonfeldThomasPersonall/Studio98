@@ -27,3 +27,33 @@ h2{font-size:34px;color:var(--y);margin-bottom:18px}
 .info h3{margin:0 0 6px;font:italic 22px Anton,sans-serif;color:var(--y)}
 footer{padding:28px 0 44px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid #222}
 footer a{color:var(--y);text-decoration:none}
+.hub{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:8px 0 40px}
+.tile{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--y);border-radius:16px;background:var(--panel);padding:22px}
+.tile h2{font-size:28px;margin:0 0 6px}
+.tile p{margin:0;color:var(--mute);font-size:14px}
+.tile.off{border-color:#333;opacity:.6}
+.tile:hover:not(.off){background:#1b1700}
+.back{display:inline-block;color:var(--y);text-decoration:none;margin:18px 0 0;font-size:14px}
+.turnos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.turnos .btn{margin:14px 0 0}
+.soon{text-align:center;padding:60px 0;color:var(--mute)}
+.card{background:var(--panel);border:1px solid #262626;border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--y);border-color:var(--y)}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+button.btn{border:0;cursor:pointer;margin:16px 0 0}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;background:var(--panel);color:var(--ink);border:1.5px solid #333;border-radius:10px;padding:11px;font:600 14px Inter,sans-serif;cursor:pointer}
+.tabs button.on{border-color:var(--y);color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stats .card{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.stats b{display:block;font:italic 28px Anton,sans-serif;color:var(--y)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #262626;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+td a{color:var(--y)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msg{font-size:14px;min-height:20px;margin:10px 0 0}
+.hide{display:none!important}

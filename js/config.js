@@ -2,7 +2,10 @@
 window.CONFIG = {
   nombre: "Studio 98",
   lema: "Barbería masculina",
-  whatsapp: "5493517055953", // TODO: número real (con 549 + código de área)
+  contactos: [ // WhatsApp para turnos (549 + código de área + número)
+    { nombre: "Lautaro", whatsapp: "5493517055953" },
+    { nombre: "Thomas", whatsapp: "5492966596849" }
+  ],
   instagram: "studio98barberia",
   direccion: "Bv. Los Granaderos 2326, Córdoba",
   mapa: "https://www.google.com/maps/search/?api=1&query=Bulevar+Los+Granaderos+2326+C%C3%B3rdoba+Argentina",
@@ -12,6 +15,14 @@ window.CONFIG = {
   ],
   promo: { titulo: "Martes a jueves", horario: "de 11 a 15 hs", precio: 15000, nota: "Precio promocional" },
   regalo: "Lata de gaseosa y lavado de cabeza de regalo",
-  horarios: ["Mar a Sáb: de 11hs a 21hs"], // TODO
-  fotos: ["assets/fto1.jpg", "assets/fto2.jpg", "assets/fto3.jpg"] // ej: ["assets/corte1.jpg", "assets/corte2.jpg"]
+  horarios: ["Lun a Sáb: completar horario real"], // TODO
+  fotos: [], // ej: ["assets/corte1.jpg", "assets/corte2.jpg"]
+  bebidas: [ // TODO: precios de ejemplo, poner los reales
+    { nombre: "Gaseosa", precio: 2000 },
+    { nombre: "Agua", precio: 1500 }
+  ],
+  supabase: { // datos públicos del proyecto (la seguridad la dan las reglas RLS)
+    url: "https://ofdrrpmhvpsgcikttgiz.supabase.co",
+    key: "sb_publishable_diRKw76rE78UseMTjGQf8A_QT4kikFt"
+  }
 };
