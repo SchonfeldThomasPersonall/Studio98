@@ -1,0 +1,21 @@
+(function(){
+  var C=window.CONFIG, $=function(i){return document.getElementById(i)};
+  var money=function(n){return "$"+Number(n).toLocaleString("es-AR")};
+  var wa="https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent("Hola "+C.nombre+", quiero reservar un turno");
+  document.title=C.nombre+" · "+C.lema;
+  $("lema").textContent=C.lema;
+  $("logo-txt").textContent=C.nombre;
+  var img=$("logo-img");img.onerror=function(){img.remove()};img.onload=function(){$("logo-txt").remove()};img.src="assets/logo.png";
+  $("wa").href=wa;$("wa2").href=wa;
+  $("ig").href="https://instagram.com/"+C.instagram;$("ig2").href=$("ig").href;$("ig2").textContent="@"+C.instagram;
+  $("serv").innerHTML=C.servicios.map(function(s){var d=document.createElement("div");d.className="box";var a=document.createElement("span");a.textContent=s.nombre;var b=document.createElement("b");b.className="num";b.textContent=money(s.precio);d.append(a,b);return d.outerHTML}).join("");
+  var p=C.promo;
+  if(p){$("promo").innerHTML="";var t=document.createElement("div");t.className="tag";t.textContent=p.titulo;var h=document.createElement("p");h.textContent=p.horario;var n=document.createElement("div");n.className="num";n.textContent=money(p.precio);var o=document.createElement("p");o.textContent=p.nota;$("promo").append(t,h,n,o)}else $("promo").remove();
+  $("regalo").textContent=C.regalo||"";
+  $("gal").innerHTML="";
+  var f=C.fotos.length?C.fotos:[1,2,3,4,5,6];
+  f.forEach(function(x){var e=typeof x==="string"?document.createElement("img"):document.createElement("div");if(typeof x==="string"){e.src=x;e.alt="Corte en "+C.nombre;e.loading="lazy"}else e.textContent="Foto "+x;$("gal").appendChild(e)});
+  $("dir").textContent=C.direccion;$("mapa").href=C.mapa;
+  $("hor").textContent=C.horarios.join(" · ");
+  $("year").textContent=new Date().getFullYear()+" "+C.nombre;
+})();

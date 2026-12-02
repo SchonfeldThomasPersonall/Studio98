@@ -1,0 +1,29 @@
+:root{--bg:#0a0a0a;--panel:#141414;--y:#ffd400;--ink:#f5f5f5;--mute:#a8a8a8;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1,h2,.num{font-family:Anton,Impact,sans-serif;font-weight:400;font-style:italic;letter-spacing:.01em;margin:0}
+.hero{padding:44px 0 36px;text-align:center;background:radial-gradient(120% 80% at 50% 0,#2a2300 0,transparent 60%)}
+.logo{max-width:340px;width:80%;margin:0 auto 6px;display:block}
+.logo-txt{font:italic 700 clamp(56px,16vw,96px)/1 "Yellowtail",cursive;color:#e9e9e9;text-shadow:0 0 0 #000,3px 3px 0 var(--y)}
+.lema{color:var(--mute);letter-spacing:.3em;font-size:13px;text-transform:uppercase}
+.btn{display:inline-block;background:var(--y);color:#000;font:600 16px Inter,sans-serif;padding:14px 26px;border-radius:10px;text-decoration:none;margin:22px 6px 0}
+.btn.ghost{background:transparent;color:var(--y);border:1.5px solid var(--y)}
+section{padding:34px 0}
+h2{font-size:34px;color:var(--y);margin-bottom:18px}
+.box{border:2px solid var(--y);border-radius:14px;background:var(--panel);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.box span{font:italic 28px Anton,sans-serif}
+.num{font-size:44px;color:var(--y)}
+.promo{border:2px solid var(--y);border-radius:14px;padding:20px;background:#1b1700;text-align:center}
+.promo .tag{display:inline-block;background:var(--y);color:#000;font:italic 22px Anton,sans-serif;padding:2px 16px;transform:skew(-8deg)}
+.promo p{margin:8px 0 0;color:var(--mute)}
+.regalo{margin-top:14px;color:var(--ink);font-style:italic;font-size:18px}
+.gal{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.gal div,.gal img{aspect-ratio:1;border-radius:12px;width:100%;object-fit:cover;background:var(--panel);border:1px dashed #333;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.info .c{background:var(--panel);border-radius:14px;padding:18px;border:1px solid #262626}
+.info h3{margin:0 0 6px;font:italic 22px Anton,sans-serif;color:var(--y)}
+footer{padding:28px 0 44px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid #222}
+footer a{color:var(--y);text-decoration:none}
