@@ -17,6 +17,11 @@ window.CONFIG = {
   regalo: "Lata de gaseosa y lavado de cabeza de regalo",
   horarios: ["Lun a Sáb: completar horario real"], // TODO
   fotos: [], // ej: ["assets/corte1.jpg", "assets/corte2.jpg"]
+    nosotros: { // TODO: completar con la historia real
+    texto: "Somos Studio 98, una barbería masculina en Córdoba. Cortes prolijos, buena atención y un ambiente cómodo. Contanos acá tu historia.",
+    desde: null, // año de apertura, ej: 2021 (calcula 'X años cortando')
+    equipo: [{ nombre: "Thomas", rol: "Dueño" }, { nombre: "Lautaro", rol: "Barbero" }]
+  },
   bebidas: [ // TODO: precios de ejemplo, poner los reales
     { nombre: "Gaseosa", precio: 2000 },
     { nombre: "Agua", precio: 1500 }
