@@ -17,10 +17,14 @@ window.CONFIG = {
   regalo: "Lata de gaseosa y lavado de cabeza de regalo",
   horarios: ["Lun a Sáb: completar horario real"], // TODO
   fotos: [], // ej: ["assets/corte1.jpg", "assets/corte2.jpg"]
-    nosotros: { // TODO: completar con la historia real
-    texto: "Somos Studio 98, una barbería masculina en Córdoba. Cortes prolijos, buena atención y un ambiente cómodo. Contanos acá tu historia.",
-    desde: null, // año de apertura, ej: 2021 (calcula 'X años cortando')
-    equipo: [{ nombre: "Thomas", rol: "Dueño" }, { nombre: "Lautaro", rol: "Barbero" }]
+      nosotros: {
+    texto: "Studio 98 abrió sus puertas el 1 de noviembre de 2024 en Bulevar Los Granaderos, Córdoba. Somos una barbería masculina donde cuidamos cada detalle: cortes prolijos, buena atención y un ambiente cómodo para que te vayas conforme.",
+    desde: "2024-11-01",
+    equipo: [
+      { nombre: "Lautaro Ramos", rol: "Dueño" },
+      { nombre: "Thomas Schonfeld", rol: "Barbero" },
+      { nombre: "Ivan Esteban", rol: "Barbero" }
+    ]
   },
   bebidas: [ // TODO: precios de ejemplo, poner los reales
     { nombre: "Gaseosa", precio: 2000 },
