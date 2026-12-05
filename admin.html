@@ -3,16 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Studio 98</title>
+<title>Studio 98 · Administración</title>
 <meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<main class="wrap"><a class="back" href="index.html">← Inicio</a>
-<div class="soon"><h1 style="font-size:40px;color:var(--y)">Administración</h1><p>En construcción.</p></div></main>
+<main class="wrap">
+<a class="back" href="index.html">← Inicio</a>
+<h2 style="margin-top:12px">Administración</h2>
+<form id="login" class="card hide">
+<label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Entrar</button><p id="lmsg" class="msg"></p>
+</form>
+<div id="app" class="hide">
+<div class="top"><span id="hola"></span><button id="salir" class="btn ghost" style="margin:0;padding:8px 16px">Salir</button></div>
+<div class="filtros card" style="margin-top:14px">
+<div><label for="p-per">Período</label><select id="p-per"><option value="hoy">Hoy</option><option value="7">Últimos 7 días</option><option value="mes" selected>Este mes</option><option value="todo">Todo</option></select></div>
+<div><label for="p-bar">Barbero</label><select id="p-bar"><option value="">Todos</option></select></div>
+</div>
+<div class="stats" style="grid-template-columns:repeat(2,1fr)">
+<div class="card"><b id="s-n">0</b>Servicios</div><div class="card"><b id="s-caja">$0</b>Caja</div>
+<div class="card"><b id="s-prom">$0</b>Ticket promedio</div><div class="card"><b id="s-beb">0</b>Bebidas vendidas</div>
+</div>
+<button id="csv" class="btn ghost" style="margin:0 0 16px">Descargar CSV</button>
+<div class="card"><h3 class="sec-t">Por barbero</h3><div class="scroll"><table><thead><tr><th>Barbero</th><th>Servicios</th><th>Total</th></tr></thead><tbody id="b-bar"></tbody></table></div></div>
+<div class="card"><h3 class="sec-t">Por servicio</h3><div class="scroll"><table><thead><tr><th>Servicio</th><th>Cantidad</th><th>Total</th></tr></thead><tbody id="b-ser"></tbody></table></div></div>
+<div class="card"><h3 class="sec-t">Mejores clientes</h3><div class="scroll"><table><thead><tr><th>Cliente</th><th>Visitas</th><th>Gastó</th></tr></thead><tbody id="b-top"></tbody></table></div></div>
+<div class="card"><h3 class="sec-t">Hace tiempo que no vienen (+30 días)</h3><div class="scroll"><table><thead><tr><th>Cliente</th><th>Última visita</th><th>WhatsApp</th></tr></thead><tbody id="b-vol"></tbody></table></div></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
-<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>
