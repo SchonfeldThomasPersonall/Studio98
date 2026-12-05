@@ -17,4 +17,9 @@
   set("mapa",function(e){e.href=C.mapa});
   set("hor",function(e){e.textContent=C.horarios.join(" · ")});
   set("year",function(e){e.textContent=new Date().getFullYear()+" "+C.nombre});
+  set("ig3",function(e){e.href="https://instagram.com/"+C.instagram});
+  set("nos-txt",function(e){e.textContent=(C.nosotros||{}).texto||""});
+  set("nos-stats",function(b){var n=C.nosotros||{},a=n.desde?new Date().getFullYear()-n.desde:0;if(a>0){var d=el("div","c");d.append(el("h3",null,a+"+ años"),el("p",null,"cortando desde "+n.desde));b.appendChild(d)}else b.remove()});
+  set("nos-eq",function(b){((C.nosotros||{}).equipo||[]).forEach(function(p){var d=el("div","c");d.append(el("h3",null,p.nombre),el("p",null,p.rol));b.appendChild(d)})});
+  var vz=$("visor");if(vz){vz.onclick=function(){vz.classList.add("hide")};document.querySelectorAll("#gal img").forEach(function(i){i.onclick=function(){var k=i.cloneNode();vz.replaceChildren(k);vz.classList.remove("hide")}})}
 })();
