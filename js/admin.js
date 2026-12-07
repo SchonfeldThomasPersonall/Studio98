@@ -58,5 +58,22 @@
     var rows=[["Fecha","Cliente","Teléfono","Servicio","Bebida","Total","Barbero"]].concat(filtrados().map(function(x){return[new Date(x.fecha).toLocaleString("es-AR"),x.clientes?x.clientes.nombre:"",x.clientes?x.clientes.telefono:"",x.servicio,x.bebida,x.total,equipo[x.barbero_id]||""]}));
     var csv="\ufeff"+rows.map(function(r){return r.map(cel).join(";")}).join("\r\n");
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="studio98-registros.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
+    var TZ="America/Argentina/Cordoba";
+  async function turnos(){
+    var r=await sb.from("turnos").select("id,inicio,cliente_nombre,cliente_telefono,agenda_barberos(nombre)").eq("estado","confirmado").gte("inicio",new Date().toISOString()).order("inicio").limit(100);
+    if(r.error){fill($("b-tur"),[],6);return}
+    fill($("b-tur"),r.data.map(function(t){
+      var l=wa(t.cliente_telefono),a=null;if(l){a=el("a","link",t.cliente_telefono);a.href=l;a.target="_blank";a.rel="noopener"}
+      var b=el("button","chip","Cancelar");b.type="button";
+      b.onclick=async function(){
+        if(!confirm("¿Cancelar el turno de "+t.cliente_nombre+"?"))return;
+        b.disabled=true;
+        var u=await sb.from("turnos").update({estado:"cancelado"}).eq("id",t.id);
+        if(u.error){alert("No se pudo cancelar.");b.disabled=false;return}
+        turnos();
+      };
+      var d=new Date(t.inicio);
+      return[d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"numeric",timeZone:TZ}),d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ}),t.agenda_barberos?t.agenda_barberos.nombre:"-",t.cliente_nombre,a||"-",b]}),6);
+  }
   iniciar();
 })();
