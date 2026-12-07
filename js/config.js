@@ -1,5 +1,6 @@
 // Datos de la barbería: es lo único que se cambia para cada cliente nuevo.
 window.CONFIG = {
+  barberiaId: "66256383-28b6-4dd9-8e6f-963985119393",
   nombre: "Studio 98",
   lema: "Barbería masculina",
   contactos: [ // WhatsApp para turnos (549 + código de área + número)
