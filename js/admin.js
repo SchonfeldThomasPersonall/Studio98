@@ -1,3 +1,4 @@
+
 (function(){
   var C=window.CONFIG,$=function(i){return document.getElementById(i)};
   var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -15,7 +16,7 @@
     if(!s.data.session){pantalla(false);return}
     var p=await sb.from("perfiles").select("id,barberia_id,nombre,rol").eq("id",s.data.session.user.id).maybeSingle();
     if(p.error||!p.data||p.data.rol!=="admin"){await sb.auth.signOut();pantalla(false);msg("Esta sección es solo para administradores.");return}
-    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre;cargar();
+      yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre;cargar();turnos();
   }
   $("login").addEventListener("submit",async function(e){e.preventDefault();msg("Entrando…",true);
     var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
