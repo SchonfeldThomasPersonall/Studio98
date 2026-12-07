@@ -15,7 +15,7 @@ window.CONFIG = {
   ],
   promo: { titulo: "Martes a jueves", horario: "de 11 a 15 hs", precio: 15000, nota: "Precio promocional" },
   regalo: "Lata de gaseosa y lavado de cabeza de regalo",
-  horarios: ["Lun a Sáb: completar horario real"], // TODO
+  horarios: ["Martes a jueves: 11 a 14 y 16 a 21 hs", "Viernes y sábados: 11 a 21 hs", "Domingo y lunes: cerrado"],
   fotos: [], // ej: ["assets/corte1.jpg", "assets/corte2.jpg"]
       nosotros: {
     texto: "Studio 98 abrió sus puertas el 1 de noviembre de 2024 en Bulevar Los Granaderos, Córdoba. Somos una barbería masculina donde cuidamos cada detalle: cortes prolijos, buena atención y un ambiente cómodo para que te vayas conforme.",
