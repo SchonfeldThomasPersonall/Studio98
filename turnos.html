@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio 98 · Sacá tu turno</title>
+<meta name="theme-color" content="#0a0a0a">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← Inicio</a>
+<h2 style="margin-top:12px">Sacá tu turno</h2>
+<div class="card"><h3 class="sec-t">Horarios de atención</h3><div id="hor-t"></div></div>
+<p id="cargando" class="msg">Cargando horarios…</p>
+<div id="flujo" class="hide">
+<div class="card"><h3 class="sec-t">1. Elegí el día</h3><div id="c-dias" class="chips"></div></div>
+<div id="k-bar" class="card hide"><h3 class="sec-t">2. Elegí el barbero</h3><div id="c-bar" class="chips"></div></div>
+<div id="k-hor" class="card hide"><h3 class="sec-t">3. Elegí el horario</h3><div id="c-hor" class="chips"></div></div>
+<form id="f" class="card hide">
+<h3 class="sec-t">4. Tus datos</h3>
+<p id="resumen" style="color:var(--y);margin:0 0 6px"></p>
+<label for="nom">Nombre</label><input id="nom" autocomplete="name" maxlength="60" required>
+<label for="tel">WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 3511234567 (sin 0 ni 15)" required>
+<button class="btn" type="submit">Confirmar turno</button>
+</form>
+<p id="fmsg" class="msg"></p>
+</div>
+<div id="ok" class="card hide">
+<h3 class="sec-t">¡Turno reservado!</h3>
+<p id="ok-txt"></p>
+<p>Enviá el mensaje de WhatsApp para dejarlo confirmado con la barbería.</p>
+<a id="ok-wa" class="btn" target="_blank" rel="noopener" style="margin:0">Confirmar por WhatsApp</a>
+<p class="msg">Bv. Los Granaderos 2326, Córdoba. Si no podés venir, avisanos por WhatsApp.</p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/turnos.js"></script>
+</body>
+</html>
