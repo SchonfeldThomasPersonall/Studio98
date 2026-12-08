@@ -36,3 +36,4 @@ window.CONFIG = {
     key: "sb_publishable_diRKw76rE78UseMTjGQf8A_QT4kikFt"
   }
 };
+(function(){var s=document.createElement("script");s.src="js/camioneta.js";s.defer=true;document.head.appendChild(s)})();
