@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio 98 · Pedí tu tema</title>
+<meta name="theme-color" content="#0a0a0a">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← Inicio</a>
+<h2 style="margin-top:12px">Pedí tu tema</h2>
+<p class="msg" style="color:var(--mute);margin:0 0 14px">Escribí qué canción querés escuchar mientras te cortás. Los barberos ven los pedidos y los ponen cuando pueden.</p>
+<form id="mf" class="card" autocomplete="off">
+<label for="m-tema">Canción y artista</label>
+<input id="m-tema" maxlength="100" required placeholder="Ej: Gasolina - Daddy Yankee">
+<label for="m-nom">Tu nombre (opcional)</label>
+<input id="m-nom" maxlength="40">
+<button class="btn" type="submit" style="margin:16px 0 0">Pedir tema</button>
+<p id="m-msg" class="msg"></p>
+</form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+(function(){
+  var C=window.CONFIG,$=function(i){return document.getElementById(i)};
+  var sb=window.supabase.createClient(C.supabase.url,C.supabase.key);
+  function msg(t,ok){var e=$("m-msg");e.textContent=t;e.style.color=ok?"var(--y)":"#ff7b7b"}
+  $("mf").addEventListener("submit",async function(e){
+    e.preventDefault();
+    var tema=$("m-tema").value.trim(),nom=$("m-nom").value.trim(),b=e.submitter;
+    if(tema.length<2){msg("Escribí el nombre de la canción.",false);return}
+    b.disabled=true;msg("Enviando…",true);
+    var r=await sb.rpc("pedir_tema",{p_barberia:C.barberiaId,p_tema:tema,p_nombre:nom||null});
+    b.disabled=false;
+    if(r.error){
+      msg(/demasiados/.test(r.error.message||"")?"Hay muchos pedidos justo ahora. Probá en un ratito.":"No se pudo enviar. Probá de nuevo.",false);
+      return;
+    }
+    $("mf").reset();msg("¡Listo! Tu tema quedó pedido 🎵",true);
+  });
+})();
+</script>
+</body>
+</html>
