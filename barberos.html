@@ -22,7 +22,7 @@
 
 <div id="app" class="hide">
 <div class="top"><span id="hola"></span><button id="salir" class="btn ghost" style="margin:0;padding:8px 16px">Salir</button></div>
-<div class="tabs"><button data-t="reg" class="on">Registrar</button><button data-t="his">Historial</button><button data-t="cli">Clientes</button></div>
+<div class="tabs"><button data-t="reg" class="on">Registrar</button><button data-t="his">Historial</button><button data-t="cli">Clientes</button><button data-t="man">Mañana</button></div>
 
 <section id="t-reg">
 <div class="stats"><div class="card"><b id="s-hoy">0</b>Cortes hoy</div><div class="card"><b id="s-caja">$0</b>Caja hoy</div><div class="card"><b id="s-cli">0</b>Clientes</div></div>
@@ -40,6 +40,7 @@
 
 <section id="t-his" class="hide card"><div class="scroll"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Bebida</th><th>Total</th><th>Barbero</th></tr></thead><tbody id="b-his"></tbody></table></div></section>
 <section id="t-cli" class="hide card"><div class="scroll"><table><thead><tr><th>Cliente</th><th>Visitas</th><th>Última</th><th>WhatsApp</th></tr></thead><tbody id="b-cli"></tbody></table></div></section>
+<section id="t-man" class="hide card"><h3 class="sec-t">Turnos de mañana</h3><p class="msg" style="margin:0 0 10px">Tocá "Recordar" para abrir el WhatsApp del cliente con el mensaje listo.</p><div class="scroll"><table><thead><tr><th>Hora</th><th>Cliente</th><th>Barbero</th><th></th></tr></thead><tbody id="b-man"></tbody></table></div></section>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
