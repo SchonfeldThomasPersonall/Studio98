@@ -21,7 +21,7 @@
   // pestañas
   document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){
     document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
-    ["reg","his","cli","man"].forEach(function(t){$("t-"+t).classList.toggle("hide",t!==b.dataset.t)})})});
+    ["reg","his","cli","man","mus"].forEach(function(t){$("t-"+t).classList.toggle("hide",t!==b.dataset.t)})})});
 
   // sesión
   function pantalla(sesion){$("login").classList.toggle("hide",sesion);$("app").classList.toggle("hide",!sesion)}
@@ -30,7 +30,7 @@
     if(!s.data.session){pantalla(false);return}
     var p=await sb.from("perfiles").select("id,barberia_id,nombre,rol").eq("id",s.data.session.user.id).maybeSingle();
     if(p.error||!p.data){await sb.auth.signOut();pantalla(false);msg("lmsg","Tu usuario todavía no está asociado a una barbería. Avisale al administrador.");return}
-    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre+" · "+yo.rol; manana();
+    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre+" · "+yo.rol; manana(); musica(); 
     cargar();
   }
   $("login").addEventListener("submit",async function(e){e.preventDefault();msg("lmsg","Entrando…",true);
@@ -94,6 +94,17 @@
         sb.rpc("marcar_recordado",{p_turno:t.id}).then(function(){b.textContent="Recordado ✓"});
       };
       return[hora,t.cliente_nombre,bar,b]}),4);
+  }
+    async function musica(){
+    var r=await sb.from("pedidos_musica").select("id,tema,nombre,creado").eq("estado","pendiente").order("creado");
+    if(r.error){fill($("b-mus"),[],3);return}
+    fill($("b-mus"),r.data.map(function(p){
+      var box=el("div");box.style.display="flex";box.style.gap="6px";
+      function marcar(est){return function(){sb.from("pedidos_musica").update({estado:est}).eq("id",p.id).then(function(x){if(x.error){alert("No se pudo actualizar.");return}musica()})}}
+      var a=el("button","chip","Sonó ✓");a.type="button";a.onclick=marcar("sonado");
+      var d=el("button","chip danger","Descartar");d.type="button";d.onclick=marcar("descartado");
+      box.append(a,d);
+      return[p.tema,p.nombre||"-",box]}),3);
   }
   iniciar();
 })();
