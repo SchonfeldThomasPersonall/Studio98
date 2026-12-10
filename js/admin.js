@@ -16,7 +16,7 @@
     if(!s.data.session){pantalla(false);return}
     var p=await sb.from("perfiles").select("id,barberia_id,nombre,rol").eq("id",s.data.session.user.id).maybeSingle();
     if(p.error||!p.data||p.data.rol!=="admin"){await sb.auth.signOut();pantalla(false);msg("Esta sección es solo para administradores.");return}
-      yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre;cargar();turnos();
+      yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre;cargar();turnos(); equipoCargar();clientesCargar();
   }
   $("login").addEventListener("submit",async function(e){e.preventDefault();msg("Entrando…",true);
     var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
@@ -75,5 +75,100 @@
       var d=new Date(t.inicio);
       return[d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"numeric",timeZone:TZ}),d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ}),t.agenda_barberos?t.agenda_barberos.nombre:"-",t.cliente_nombre,a||"-",b]}),6);
   }
+    var agenda=[],horarios=[],clientes=[],editB=null,editC=null;
+  var DIAS=[[2,"Martes"],[3,"Miércoles"],[4,"Jueves"],[5,"Viernes"],[6,"Sábado"],[0,"Domingo"],[1,"Lunes"]];
+  function hhmm(t){return String(t).slice(0,5)}
+  function btn(txt,cls,fn){var b=el("button","chip"+(cls?" "+cls:""),txt);b.type="button";b.onclick=fn;return b}
+
+  async function equipoCargar(){
+    var a=await sb.from("agenda_barberos").select("id,nombre,email,activo").order("nombre");
+    var h=await sb.from("horarios_barbero").select("barbero_id,dia,desde,hasta");
+    if(a.error||h.error){fill($("b-eq"),[],4);return}
+    agenda=a.data;horarios=h.data;
+    fill($("b-eq"),agenda.map(function(b){
+      var box=el("div");box.style.display="flex";box.style.gap="6px";
+      box.append(btn("Editar","",function(){formB(b)}),btn(b.activo?"Dar de baja":"Reactivar",b.activo?"danger":"",function(){bajaB(b)}));
+      return[b.nombre,b.email||"-",b.activo?"Activo":"De baja",box]}),4);
+  }
+  function formB(b){
+    editB=b||null;$("eq-form").classList.remove("hide");$("eq-tit").textContent=b?"Editar barbero":"Nuevo barbero";
+    $("eq-nom").value=b?b.nombre:"";$("eq-mail").value=b&&b.email?b.email:"";$("eq-msg").textContent="";
+    var box=$("eq-hor");box.replaceChildren();
+    DIAS.forEach(function(d){
+      var rs=b?horarios.filter(function(x){return x.barbero_id===b.id&&x.dia===d[0]}).sort(function(p,q){return p.desde<q.desde?-1:1}):[];
+      box.appendChild(el("div","dia",d[1]));
+      var row=el("div","hrow");row.dataset.dia=d[0];
+      for(var i=0;i<2;i++){
+        ["desde","hasta"].forEach(function(k){
+          var inp=el("input");inp.type="time";inp.step=3600;inp.value=rs[i]?hhmm(rs[i][k]):"";
+          inp.setAttribute("aria-label",d[1]+" "+k);row.appendChild(inp)});
+      }
+      box.appendChild(row);
+    });
+    $("eq-form").scrollIntoView({behavior:"smooth"});
+  }
+  $("eq-nuevo").addEventListener("click",function(){formB(null)});
+  $("eq-cancel").addEventListener("click",function(){$("eq-form").classList.add("hide");editB=null});
+  $("eq-form").addEventListener("submit",async function(e){
+    e.preventDefault();var sbtn=e.submitter,nom=$("eq-nom").value.trim(),mail=$("eq-mail").value.trim();
+    var rangos=[],bad=false;
+    document.querySelectorAll("#eq-hor .hrow").forEach(function(row){
+      var ins=row.querySelectorAll("input"),dia=parseInt(row.dataset.dia),mios=[];
+      for(var i=0;i<4;i+=2){
+        var d=ins[i].value,h=ins[i+1].value;
+        if(!d&&!h)continue;
+        if(!d||!h||h<=d||d.slice(3)!=="00"||h.slice(3)!=="00"){bad=true;return}
+        mios.push({dia:dia,desde:d,hasta:h});
+      }
+      if(mios.length===2&&mios[1].desde<mios[0].hasta&&mios[1].hasta>mios[0].desde){bad=true;return}
+      rangos=rangos.concat(mios);
+    });
+    if(bad){$("eq-msg").textContent="Revisá los horarios: completá desde y hasta, en horas en punto, sin que se pisen.";return}
+    if(!nom){$("eq-msg").textContent="Poné el nombre del barbero.";return}
+    sbtn.disabled=true;$("eq-msg").textContent="Guardando…";
+    try{
+      var id=editB?editB.id:null;
+      if(id){var u=await sb.from("agenda_barberos").update({nombre:nom,email:mail||null}).eq("id",id);if(u.error)throw u.error}
+      else{var n=await sb.from("agenda_barberos").insert({barberia_id:yo.barberia_id,nombre:nom,email:mail||null}).select("id").single();if(n.error)throw n.error;id=n.data.id}
+      var dl=await sb.from("horarios_barbero").delete().eq("barbero_id",id);if(dl.error)throw dl.error;
+      if(rangos.length){var ni=await sb.from("horarios_barbero").insert(rangos.map(function(r){return{barbero_id:id,dia:r.dia,desde:r.desde,hasta:r.hasta}}));if(ni.error)throw ni.error}
+      $("eq-form").classList.add("hide");editB=null;await equipoCargar();
+    }catch(err){$("eq-msg").textContent=(err&&err.code==="23505")?"Ya existe un barbero con ese nombre.":"No se pudo guardar. Probá de nuevo."}
+    sbtn.disabled=false;
+  });
+  async function bajaB(b){
+    if(b.activo){
+      var c=await sb.from("turnos").select("id",{count:"exact",head:true}).eq("barbero_id",b.id).eq("estado","confirmado").gte("inicio",new Date().toISOString());
+      var n=c.count||0;
+      if(!confirm("¿Dar de baja a "+b.nombre+"? Dejará de aparecer para sacar turnos."+(n?" Tiene "+n+" turnos futuros: siguen en la agenda y conviene avisarles o cancelarlos.":"")))return;
+    }else if(!confirm("¿Reactivar a "+b.nombre+"?"))return;
+    var u=await sb.from("agenda_barberos").update({activo:!b.activo}).eq("id",b.id);
+    if(u.error){alert("No se pudo actualizar.");return}
+    equipoCargar();
+  }
+
+  async function clientesCargar(){
+    var r=await sb.from("clientes").select("id,nombre,telefono,notas").order("nombre").limit(2000);
+    if(r.error){fill($("b-cl"),[],4);return}
+    clientes=r.data;pintarClientes();
+  }
+  function pintarClientes(){
+    var q=$("cl-buscar").value.trim().toLowerCase();
+    var l=clientes.filter(function(c){return !q||c.nombre.toLowerCase().indexOf(q)>=0||String(c.telefono||"").indexOf(q)>=0}).slice(0,50);
+    fill($("b-cl"),l.map(function(c){return[c.nombre,c.telefono||"-",c.notas||"-",btn("Editar","",function(){formC(c)})]}),4);
+  }
+  function formC(c){
+    editC=c;$("cl-form").classList.remove("hide");$("cl-nom").value=c.nombre;$("cl-tel").value=c.telefono||"";$("cl-nota").value=c.notas||"";$("cl-msg").textContent="";
+    $("cl-form").scrollIntoView({behavior:"smooth"});
+  }
+  $("cl-buscar").addEventListener("input",pintarClientes);
+  $("cl-cancel").addEventListener("click",function(){$("cl-form").classList.add("hide");editC=null});
+  $("cl-form").addEventListener("submit",async function(e){
+    e.preventDefault();if(!editC)return;var sbtn=e.submitter;sbtn.disabled=true;$("cl-msg").textContent="Guardando…";
+    var u=await sb.from("clientes").update({nombre:$("cl-nom").value.trim(),telefono:$("cl-tel").value.trim()||null,notas:$("cl-nota").value.trim()||null}).eq("id",editC.id);
+    sbtn.disabled=false;
+    if(u.error){$("cl-msg").textContent=u.error.code==="23505"?"Ya hay otro cliente con ese teléfono.":"No se pudo guardar.";return}
+    $("cl-form").classList.add("hide");editC=null;clientesCargar();
+  });
   iniciar();
 })();
