@@ -67,3 +67,7 @@ td a{color:var(--y)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#0f0f0f;color:var(--ink);border:1.5px solid #333;border-radius:10px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
 .chip.on{border-color:var(--y);background:var(--y);color:#000}
+.hrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.hrow input{padding:8px 4px;font-size:13px}
+.dia{font-size:13px;color:var(--mute);margin:6px 0 3px}
+.chip.danger{border-color:#7a2b2b;color:#ff8c8c}
