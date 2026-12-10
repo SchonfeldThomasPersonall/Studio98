@@ -21,7 +21,7 @@
   // pestañas
   document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){
     document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
-    ["reg","his","cli"].forEach(function(t){$("t-"+t).classList.toggle("hide",t!==b.dataset.t)})})});
+    ["reg","his","cli","man"].forEach(function(t){$("t-"+t).classList.toggle("hide",t!==b.dataset.t)})})});
 
   // sesión
   function pantalla(sesion){$("login").classList.toggle("hide",sesion);$("app").classList.toggle("hide",!sesion)}
@@ -30,7 +30,7 @@
     if(!s.data.session){pantalla(false);return}
     var p=await sb.from("perfiles").select("id,barberia_id,nombre,rol").eq("id",s.data.session.user.id).maybeSingle();
     if(p.error||!p.data){await sb.auth.signOut();pantalla(false);msg("lmsg","Tu usuario todavía no está asociado a una barbería. Avisale al administrador.");return}
-    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre+" · "+yo.rol;
+    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre+" · "+yo.rol; manana();
     cargar();
   }
   $("login").addEventListener("submit",async function(e){e.preventDefault();msg("lmsg","Entrando…",true);
@@ -74,5 +74,26 @@
     }catch(err){msg("fmsg","No se pudo guardar. Revisá los datos e intentá de nuevo.")}
     btn.disabled=false;
   });
+    async function manana(){
+    var TZ="America/Argentina/Cordoba";
+    var hoy=new Date().toLocaleDateString("en-CA",{timeZone:TZ});
+    var d=new Date(hoy+"T12:00:00-03:00");d.setDate(d.getDate()+1);
+    var ini=new Date(d.toLocaleDateString("en-CA",{timeZone:TZ})+"T00:00:00-03:00"),fin=new Date(ini.getTime()+864e5);
+    var dia=ini.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:TZ});
+    var r=await sb.from("turnos").select("id,inicio,cliente_nombre,cliente_telefono,recordado_en,agenda_barberos(nombre)").eq("estado","confirmado").gte("inicio",ini.toISOString()).lt("inicio",fin.toISOString()).order("inicio");
+    if(r.error){fill($("b-man"),[],4);return}
+    fill($("b-man"),r.data.map(function(t){
+      var hora=new Date(t.inicio).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ});
+      var bar=t.agenda_barberos?t.agenda_barberos.nombre:"-";
+      var b=el("button","chip",t.recordado_en?"Recordado ✓":"Recordar");b.type="button";
+      b.onclick=function(){
+        var l=wa(t.cliente_telefono);
+        if(!l){alert("Este cliente no tiene un WhatsApp válido.");return}
+        var txt="Hola "+t.cliente_nombre+"! Te escribimos de "+C.nombre+" para recordarte tu turno de mañana ("+dia+") a las "+hora+" con "+bar+". ¿Lo confirmás? Respondé SÍ para confirmar, o avisanos si necesitás cambiarlo.";
+        window.open(l+"?text="+encodeURIComponent(txt),"_blank");
+        sb.rpc("marcar_recordado",{p_turno:t.id}).then(function(){b.textContent="Recordado ✓"});
+      };
+      return[hora,t.cliente_nombre,bar,b]}),4);
+  }
   iniciar();
 })();
