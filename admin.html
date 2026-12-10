@@ -33,6 +33,27 @@
 <div class="card"><h3 class="sec-t">Por servicio</h3><div class="scroll"><table><thead><tr><th>Servicio</th><th>Cantidad</th><th>Total</th></tr></thead><tbody id="b-ser"></tbody></table></div></div>
 <div class="card"><h3 class="sec-t">Mejores clientes</h3><div class="scroll"><table><thead><tr><th>Cliente</th><th>Visitas</th><th>Gastó</th></tr></thead><tbody id="b-top"></tbody></table></div></div>
 <div class="card"><h3 class="sec-t">Hace tiempo que no vienen (+30 días)</h3><div class="scroll"><table><thead><tr><th>Cliente</th><th>Última visita</th><th>WhatsApp</th></tr></thead><tbody id="b-vol"></tbody></table></div></div>
+<div class="card"><h3 class="sec-t">Equipo</h3>
+<div class="scroll"><table><thead><tr><th>Barbero</th><th>Mail</th><th>Estado</th><th></th></tr></thead><tbody id="b-eq"></tbody></table></div>
+<button id="eq-nuevo" class="btn ghost" type="button" style="margin-top:10px">Agregar barbero</button>
+<form id="eq-form" class="hide" style="margin-top:14px">
+<h3 id="eq-tit" class="sec-t">Nuevo barbero</h3>
+<label for="eq-nom">Nombre</label><input id="eq-nom" required maxlength="40">
+<label for="eq-mail">Mail (le llegan los turnos)</label><input id="eq-mail" type="email">
+<p class="msg" style="margin:10px 0 0">Horarios (horas en punto). Si trabaja de corrido, completá solo el primer rango. Si hace turno cortado, usá los dos. Dejá vacío el día que no trabaja.</p>
+<div id="eq-hor"></div>
+<button class="btn" type="submit">Guardar</button> <button id="eq-cancel" class="btn ghost" type="button">Cancelar</button>
+<p id="eq-msg" class="msg"></p></form></div>
+
+<div class="card"><h3 class="sec-t">Clientes</h3>
+<input id="cl-buscar" placeholder="Buscar por nombre o teléfono">
+<div class="scroll"><table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Notas</th><th></th></tr></thead><tbody id="b-cl"></tbody></table></div>
+<form id="cl-form" class="hide" style="margin-top:14px">
+<label for="cl-nom">Nombre</label><input id="cl-nom" required maxlength="60">
+<label for="cl-tel">WhatsApp</label><input id="cl-tel" inputmode="tel">
+<label for="cl-nota">Notas</label><input id="cl-nota" maxlength="200">
+<button class="btn" type="submit">Guardar cambios</button> <button id="cl-cancel" class="btn ghost" type="button">Cancelar</button>
+<p id="cl-msg" class="msg"></p></form></div>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
