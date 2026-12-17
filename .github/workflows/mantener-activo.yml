@@ -1,0 +1,20 @@
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Registrar latido en Supabase
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' js/config.js | head -1)
+          KEY=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' js/config.js | head -1)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "No encontré la URL o la clave en js/config.js"; exit 1; fi
+          curl --fail-with-body -sS -X POST "$URL/rest/v1/rpc/registrar_latido" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+          echo "Latido registrado"
