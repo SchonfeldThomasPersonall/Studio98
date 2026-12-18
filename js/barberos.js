@@ -106,5 +106,89 @@
       box.append(a,d);
       return[p.tema,p.nombre||"-",box]}),3);
   }
+    async function fidelidad(){
+    var TZ="America/Argentina/Cordoba",box=$("t-fid");if(!box)return;
+    box.replaceChildren();
+    box.appendChild(el("h3","sec-t","Tarjeta de fidelidad"));
+    var intro=el("p","msg","Cada corte suma un sello. El corte N°5 va con 50% de descuento y el N°10 es gratis. Mirá el aviso de cada cliente antes de cobrar y sumá el sello cuando termine el corte.");
+    intro.style.margin="0 0 12px";box.appendChild(intro);
+
+    function proximo(e){
+      var t="Próximo corte: N°"+e.proximo;
+      if(e.premio==="50")t+=" · 50% DE DESCUENTO";
+      else if(e.premio==="gratis")t+=" · GRATIS";
+      return t;
+    }
+    function resumen(e){
+      var t=(e.total>0&&e.sellos===0)?"Completó la tarjeta. Empieza una nueva (0 de 10).":"Lleva "+e.sellos+" de 10 sellos.";
+      return t+" "+proximo(e);
+    }
+    function errTxt(err){
+      var m=(err&&err.message)||"";
+      if(/ya_sellado/.test(m))return "Ese turno ya tiene su sello.";
+      if(/nada_para_quitar/.test(m))return "No hay un sello tuyo reciente para deshacer (solo podés deshacer los de las últimas 12 horas).";
+      if(/telefono/.test(m))return "Revisá el número de WhatsApp.";
+      return "No se pudo completar la acción. Probá de nuevo.";
+    }
+
+    box.appendChild(el("h4","sec-t","Turnos de hoy"));
+    var sc=el("div","scroll"),tb=el("table"),th=el("thead"),trh=el("tr"),body=el("tbody");
+    ["Hora","Cliente","Corte",""].forEach(function(c){trh.appendChild(el("th",null,c))});
+    th.appendChild(trh);tb.append(th,body);sc.appendChild(tb);box.appendChild(sc);
+    var msgT=el("p","msg","");box.appendChild(msgT);
+
+    var hoy=new Date().toLocaleDateString("en-CA",{timeZone:TZ});
+    var ini=new Date(hoy+"T00:00:00-03:00"),fin=new Date(ini.getTime()+864e5);
+    var r=await sb.from("turnos").select("id,inicio,cliente_nombre,cliente_telefono").eq("estado","confirmado").gte("inicio",ini.toISOString()).lt("inicio",fin.toISOString()).order("inicio");
+    if(r.error){fill(body,[],4)}
+    else{
+      var ts=r.data,ids=ts.map(function(t){return t.id});
+      var hechos={};
+      if(ids.length){var sl=await sb.from("sellos").select("turno_id").in("turno_id",ids);(sl.data||[]).forEach(function(s){hechos[s.turno_id]=1})}
+      var ests=await Promise.all(ts.map(function(t){return sb.rpc("estado_tarjeta",{p_barberia:yo.barberia_id,p_tel:t.cliente_telefono})}));
+      fill(body,ts.map(function(t,i){
+        var hora=new Date(t.inicio).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ});
+        var e=ests[i].data;
+        var info=e?"N°"+e.proximo+(e.premio==="50"?" · 50% OFF":e.premio==="gratis"?" · GRATIS":""):"-";
+        var cel=el("span",null,info);if(e&&e.premio){cel.style.color="#ffd400";cel.style.fontWeight="700"}
+        var b=el("button","chip",hechos[t.id]?"Sellado ✓":"Sumar sello");b.type="button";b.disabled=!!hechos[t.id];
+        b.onclick=async function(){
+          b.disabled=true;
+          var x=await sb.rpc("sumar_sello",{p_turno:t.id});
+          if(x.error){b.disabled=false;msgT.textContent=errTxt(x.error);return}
+          b.textContent="Sellado ✓";
+          msgT.textContent=t.cliente_nombre+": "+resumen(x.data);
+        };
+        return[hora,t.cliente_nombre,cel,b]}),4);
+    }
+
+    box.appendChild(el("h4","sec-t","Cliente sin turno"));
+    var tel=el("input");tel.type="tel";tel.inputMode="tel";tel.placeholder="WhatsApp (ej: 3517055953)";tel.maxLength=20;
+    var nom=el("input");nom.placeholder="Nombre (opcional)";nom.maxLength=60;nom.style.marginTop="8px";
+    var fila=el("div");fila.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px";
+    var bVer=el("button","chip","Ver tarjeta"),bSum=el("button","chip","Sumar sello"),bDes=el("button","chip danger","Deshacer último sello");
+    [bVer,bSum,bDes].forEach(function(b){b.type="button";fila.appendChild(b)});
+    var msg=el("p","msg","");msg.style.marginTop="10px";
+    box.append(tel,nom,fila,msg);
+    function validar(){if(tel.value.replace(/\D/g,"").length<8){msg.textContent="Escribí el WhatsApp del cliente.";return false}return true}
+    bVer.onclick=async function(){
+      if(!validar())return;
+      var x=await sb.rpc("estado_tarjeta",{p_barberia:yo.barberia_id,p_tel:tel.value});
+      msg.textContent=x.error?errTxt(x.error):resumen(x.data);
+    };
+    bSum.onclick=async function(){
+      if(!validar())return;
+      bSum.disabled=true;
+      var x=await sb.rpc("sumar_sello",{p_tel:tel.value,p_nombre:nom.value||null});
+      bSum.disabled=false;
+      msg.textContent=x.error?errTxt(x.error):"Sello sumado. "+resumen(x.data);
+    };
+    bDes.onclick=async function(){
+      if(!validar())return;
+      if(!confirm("¿Deshacer el último sello que pusiste a este cliente?"))return;
+      var x=await sb.rpc("quitar_sello",{p_tel:tel.value});
+      msg.textContent=x.error?errTxt(x.error):"Sello deshecho. "+resumen(x.data);
+    };
+  }
   iniciar();
 })();
