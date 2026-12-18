@@ -4,7 +4,7 @@
   var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   var money=function(n){return "$"+Number(n||0).toLocaleString("es-AR")};
   var fdate=function(d){return new Date(d).toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"2-digit"})};
-  var sb=window.supabase.createClient(C.supabase.url,C.supabase.key);
+  var sb=window.supabase.createClient(C.supabase.url,C.supabase.key);window.SB=sb;
   var yo=null,all=[],equipo={};
   function msg(t,ok){var e=$("lmsg");e.textContent=t;e.style.color=ok?"var(--y)":"#ff7b7b"}
   function wa(t){var d=String(t||"").replace(/\D/g,"");if(!d)return null;if(d.length===10)d="549"+d;return "https://wa.me/"+d}
