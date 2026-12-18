@@ -21,7 +21,7 @@
   // pestañas
   document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){
     document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
-    ["reg","his","cli","man","mus"].forEach(function(t){$("t-"+t).classList.toggle("hide",t!==b.dataset.t)})})});
+    ["reg","his","cli","man","mus","fid"].forEach(function(t){$("t-"+t).classList.toggle("hide",t!==b.dataset.t)})})});
 
   // sesión
   function pantalla(sesion){$("login").classList.toggle("hide",sesion);$("app").classList.toggle("hide",!sesion)}
@@ -30,7 +30,7 @@
     if(!s.data.session){pantalla(false);return}
     var p=await sb.from("perfiles").select("id,barberia_id,nombre,rol").eq("id",s.data.session.user.id).maybeSingle();
     if(p.error||!p.data){await sb.auth.signOut();pantalla(false);msg("lmsg","Tu usuario todavía no está asociado a una barbería. Avisale al administrador.");return}
-    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre+" · "+yo.rol; manana(); musica(); 
+    yo=p.data;pantalla(true);$("hola").textContent="Hola, "+yo.nombre+" · "+yo.rol; manana(); musica(); fidelidad();
     cargar();
   }
   $("login").addEventListener("submit",async function(e){e.preventDefault();msg("lmsg","Entrando…",true);
